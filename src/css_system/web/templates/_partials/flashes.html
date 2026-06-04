@@ -1,0 +1,18 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="mb-6 space-y-2" role="status" aria-live="polite">
+      {% for category, message in messages %}
+        {% set tone = {
+          'success': 'bg-emerald-50 text-emerald-900 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-200 dark:border-emerald-900',
+          'error':   'bg-rose-50 text-rose-900 border-rose-200 dark:bg-rose-950/40 dark:text-rose-200 dark:border-rose-900',
+          'warning': 'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/40 dark:text-amber-200 dark:border-amber-900',
+          'info':    'bg-sky-50 text-sky-900 border-sky-200 dark:bg-sky-950/40 dark:text-sky-200 dark:border-sky-900',
+        }[category] | default('bg-slate-50 text-slate-900 border-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700') %}
+        <div x-data="{show: true}" x-show="show" x-transition class="rounded-md border px-4 py-3 text-sm flex items-start justify-between gap-3 {{ tone }}">
+          <p class="leading-relaxed">{{ message }}</p>
+          <button type="button" @click="show=false" class="opacity-70 hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-current rounded" aria-label="Dismiss">✕</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}

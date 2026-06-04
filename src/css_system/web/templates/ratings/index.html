@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Ratings &amp; comments — {{ app_name }}{% endblock %}
+
+{% block content %}
+<header class="mb-6 flex items-end justify-between gap-4 flex-wrap">
+  <div>
+    <p class="text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400">From our customers</p>
+    <h1 class="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-50">Ratings &amp; comments</h1>
+  </div>
+  {% if summary.count > 0 %}
+    <div class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm shadow-sm dark:bg-slate-900 dark:border-slate-800">
+      <span class="font-semibold">{{ summary.average }} / 10</span>
+      <span class="text-slate-500 dark:text-slate-400">· {{ summary.count }} review{{ '' if summary.count == 1 else 's' }}</span>
+    </div>
+  {% endif %}
+</header>
+
+<div id="ratings-list"
+     hx-get="{{ url_for('ratings.index') }}"
+     hx-trigger="every 30s"
+     hx-swap="innerHTML"
+     hx-indicator="#htmx-indicator">
+  {% include "ratings/_list.html" %}
+</div>
+{% endblock %}

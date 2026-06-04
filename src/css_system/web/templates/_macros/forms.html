@@ -1,0 +1,62 @@
+{# Reusable form-field renderers with consistent labels, errors, and dark-mode styles. #}
+
+{% macro field(f, type="text", autocomplete=None, placeholder="", help=None, inputmode=None) %}
+  <div class="space-y-1.5">
+    <label for="{{ f.id }}" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+      {{ f.label.text }}
+      {% if f.flags.required %}<span class="text-rose-500" aria-hidden="true">*</span><span class="sr-only">required</span>{% endif %}
+    </label>
+    {% set base_cls = "block w-full rounded-md border-slate-300 bg-white shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition" %}
+    {% set err_cls = "border-rose-400 ring-1 ring-rose-400 dark:border-rose-500" if f.errors else "" %}
+    {{ f(class=(base_cls + " " + err_cls), type=type, autocomplete=autocomplete, placeholder=placeholder, inputmode=inputmode, **{"aria-invalid": "true" if f.errors else "false", "aria-describedby": f.id + "-help " + f.id + "-err" if help else f.id + "-err"}) }}
+    {% if help %}<p id="{{ f.id }}-help" class="text-xs text-slate-500 dark:text-slate-400">{{ help }}</p>{% endif %}
+    {% if f.errors %}
+      <ul id="{{ f.id }}-err" class="text-xs text-rose-600 dark:text-rose-400 space-y-0.5">
+        {% for err in f.errors %}<li>{{ err }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{% macro textarea(f, rows=4, placeholder="", help=None) %}
+  <div class="space-y-1.5">
+    <label for="{{ f.id }}" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+      {{ f.label.text }}
+      {% if f.flags.required %}<span class="text-rose-500" aria-hidden="true">*</span><span class="sr-only">required</span>{% endif %}
+    </label>
+    {% set base_cls = "block w-full rounded-md border-slate-300 bg-white shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition" %}
+    {% set err_cls = "border-rose-400 ring-1 ring-rose-400 dark:border-rose-500" if f.errors else "" %}
+    {{ f(class=(base_cls + " " + err_cls), rows=rows, placeholder=placeholder, **{"aria-invalid": "true" if f.errors else "false"}) }}
+    {% if help %}<p class="text-xs text-slate-500 dark:text-slate-400">{{ help }}</p>{% endif %}
+    {% if f.errors %}
+      <ul class="text-xs text-rose-600 dark:text-rose-400 space-y-0.5">
+        {% for err in f.errors %}<li>{{ err }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{% macro select(f, help=None) %}
+  <div class="space-y-1.5">
+    <label for="{{ f.id }}" class="block text-sm font-medium text-slate-700 dark:text-slate-300">{{ f.label.text }}</label>
+    {{ f(class="block w-full rounded-md border-slate-300 bg-white shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100 transition") }}
+    {% if help %}<p class="text-xs text-slate-500 dark:text-slate-400">{{ help }}</p>{% endif %}
+    {% if f.errors %}
+      <ul class="text-xs text-rose-600 dark:text-rose-400 space-y-0.5">
+        {% for err in f.errors %}<li>{{ err }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{% macro submit(label="Submit") %}
+  <button type="submit"
+          class="inline-flex items-center justify-center gap-2 rounded-md bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 active:bg-indigo-700 transition disabled:opacity-60 disabled:cursor-not-allowed"
+          data-loading="…">
+    <span data-label>{{ label }}</span>
+    <svg class="hidden h-4 w-4 animate-spin" data-spinner viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" class="opacity-25"></circle>
+      <path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+    </svg>
+  </button>
+{% endmacro %}

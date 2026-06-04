@@ -1,0 +1,94 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "computer-sales-and-service-system"
+version = "1.0.0"
+description = "A small open-source Flask app and Python CLI for a computer parts and service shop — modernized from a Class XII school project."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Aashish Bharti", email = "aashish@marketdoctorsonline.com" },
+]
+keywords = ["flask", "htmx", "tailwind", "school-project", "education", "mysql", "sqlite"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Web Environment",
+    "Framework :: Flask",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Education",
+]
+
+dependencies = [
+    "flask>=3.0",
+    "flask-wtf>=1.2",
+    "flask-compress>=1.14",
+    "wtforms>=3.1",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "python-dotenv>=1.0",
+    "email-validator>=2.1",
+    "werkzeug>=3.0",
+]
+
+[project.optional-dependencies]
+mysql = ["pymysql>=1.1", "cryptography>=42.0"]
+dev = [
+    "pytest>=8.0",
+    "pytest-flask>=1.3",
+    "pytest-cov>=4.1",
+    "ruff>=0.4",
+    "black>=24.3",
+    "mypy>=1.9",
+    "types-WTForms",
+]
+
+[project.urls]
+Homepage = "https://github.com/aashishbharti04/computer-sales-and-service-system"
+Repository = "https://github.com/aashishbharti04/computer-sales-and-service-system"
+Issues = "https://github.com/aashishbharti04/computer-sales-and-service-system/issues"
+Changelog = "https://github.com/aashishbharti04/computer-sales-and-service-system/blob/main/CHANGELOG.md"
+
+[project.scripts]
+css-cli = "css_system.cli.interactive:main"
+css-legacy-cli = "css_system.cli.legacy:main"
+css-web = "css_system.web.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"css_system.web" = ["templates/**/*.html", "static/**/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4", "RUF"]
+# E501: line length — handled by black.
+# RUF001: ambiguous EN DASH in strings — intentional in user-facing typography.
+ignore = ["E501", "RUF001"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+ignore_missing_imports = true

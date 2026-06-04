@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security issue
+    url: https://github.com/aashishbharti04/computer-sales-and-service-system/blob/main/SECURITY.md
+    about: Please do NOT report security issues publicly — see SECURITY.md.
+  - name: Question / discussion
+    url: mailto:aashish@marketdoctorsonline.com
+    about: For general questions, email rather than filing an issue.

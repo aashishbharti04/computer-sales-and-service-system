@@ -1,0 +1,50 @@
+{% if ratings %}
+  <ul class="grid gap-4 sm:grid-cols-2">
+    {% for r in ratings %}
+      <li class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:bg-slate-900 dark:border-slate-800">
+        <div class="flex items-center justify-between">
+          <p class="text-lg font-semibold text-slate-900 dark:text-slate-50" aria-label="Rating">
+            {{ r.rating }} <span class="text-sm font-normal text-slate-500">/ 10</span>
+          </p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            <time datetime="{{ r.created_at.isoformat() }}">{{ r.created_at.strftime('%d %b %Y') }}</time>
+          </p>
+        </div>
+        {% if r.comment %}
+          <p class="mt-3 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{{ r.comment }}</p>
+        {% else %}
+          <p class="mt-3 text-sm italic text-slate-400">No comment.</p>
+        {% endif %}
+        {% if r.customer_name %}
+          <p class="mt-4 text-xs text-slate-500 dark:text-slate-400">— {{ r.customer_name }}</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  {# Empty state #}
+  <div class="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 p-10 text-center">
+    <p class="text-5xl" aria-hidden="true">⭐</p>
+    <h2 class="mt-3 text-base font-semibold text-slate-900 dark:text-slate-100">No ratings yet</h2>
+    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-sm mx-auto">
+      Be the first to share your experience. Complete a sale or service and you'll be invited to rate us.
+    </p>
+    <a href="{{ url_for('sales.buy') }}" class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-indigo-700 dark:text-indigo-300 hover:underline">
+      Start a sale →
+    </a>
+  </div>
+{% endif %}
+
+{# Skeleton loader shown while HTMX is fetching new data #}
+<template id="ratings-skeleton">
+  <ul class="grid gap-4 sm:grid-cols-2" aria-hidden="true">
+    {% for _ in range(4) %}
+      <li class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:bg-slate-900 dark:border-slate-800 animate-pulse">
+        <div class="h-5 w-20 rounded bg-slate-200 dark:bg-slate-700"></div>
+        <div class="mt-3 h-3 w-full rounded bg-slate-200 dark:bg-slate-800"></div>
+        <div class="mt-2 h-3 w-3/4 rounded bg-slate-200 dark:bg-slate-800"></div>
+        <div class="mt-4 h-2.5 w-16 rounded bg-slate-200 dark:bg-slate-800"></div>
+      </li>
+    {% endfor %}
+  </ul>
+</template>

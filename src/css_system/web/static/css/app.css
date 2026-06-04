@@ -1,0 +1,42 @@
+/* Small custom layer on top of Tailwind's CDN build.
+   Most styling is utility classes; this file handles the few cases Tailwind
+   doesn't cover well — HTMX indicators, button-loading state, focus-visible polyfill. */
+
+:root {
+  color-scheme: light dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* HTMX progress bar at the very top of the viewport. */
+.htmx-indicator-bar { transform-origin: left; }
+.htmx-request .htmx-indicator-bar,
+.htmx-request.htmx-indicator-bar { transform: scaleX(0.7); }
+.htmx-request.htmx-indicator-bar { transform: scaleX(0.95); }
+
+/* Buttons: when the surrounding form is mid-request, swap label for spinner. */
+form.htmx-request [data-label],
+button.htmx-request [data-label] { opacity: 0; }
+form.htmx-request [data-spinner],
+button.htmx-request [data-spinner] { display: inline-block !important; }
+form.htmx-request button[type="submit"],
+button.htmx-request { pointer-events: none; opacity: 0.85; }
+
+/* Focus ring colour parity in dark mode. */
+.dark *:focus-visible {
+  outline-color: #818cf8;
+}
+
+/* Tighten Tailwind Forms plugin defaults a touch. */
+input, select, textarea { font-size: 0.95rem; }

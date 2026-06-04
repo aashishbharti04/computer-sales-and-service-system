@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros/forms.html" import field, textarea, submit %}
+{% block title %}Rate your service — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto">
+  <header class="mb-6">
+    <p class="text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Rating &amp; comment</p>
+    <h1 class="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-50">How was the service?</h1>
+    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Rate us between 1 and 10.</p>
+  </header>
+
+  <form method="post" novalidate class="space-y-5 rounded-xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm dark:bg-slate-900 dark:border-slate-800">
+    {{ form.hidden_tag() }}
+    {{ field(form.rating, type="number", help="Whole number from 1 (worst) to 10 (best).", inputmode="numeric") }}
+    {{ textarea(form.comment, rows=4, placeholder="Tell us what worked, what didn't…") }}
+    <details class="rounded-md bg-slate-50 dark:bg-slate-800/60 p-3 text-sm">
+      <summary class="cursor-pointer text-slate-700 dark:text-slate-300">Add your contact details (optional)</summary>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        {{ field(form.customer_name, autocomplete="name") }}
+        {{ field(form.phone, type="tel", autocomplete="tel", inputmode="tel") }}
+        <div class="sm:col-span-2">{{ field(form.email, type="email", autocomplete="email") }}</div>
+      </div>
+    </details>
+    <div class="flex items-center justify-between pt-2">
+      <a href="{{ url_for('home.index') }}" class="text-sm text-slate-600 dark:text-slate-400 hover:underline">Skip</a>
+      {{ submit("Submit rating") }}
+    </div>
+  </form>
+</div>
+{% endblock %}
